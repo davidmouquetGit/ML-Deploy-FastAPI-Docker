@@ -47,5 +47,9 @@ Comment faire lorsque l'on modifie le code de l'api?
     volumes:
       - ./app
 
-On relance la construction du coonteneur : docker compose up --build
+On relance la construction du conteneur : docker compose up --build
 
+
+Lister tous les conteneurs créés à partir d’une image donnée
+
+docker ps -a --filter ancestor=<nom_image>
