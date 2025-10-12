@@ -2,9 +2,9 @@
 Déploiement d'un modèle de machine learning avec FastAIPI, Docker et AWS
 
 
-installation de Docker
+# installation de Docker
 
-Vérifier que docker est installé: docker --version
+## Vérifier que docker est installé: docker --version
 
 Lister les conteneurs en cours d’exécution: docker ps
 
@@ -38,7 +38,8 @@ Lister les images docker existantes: docker image
 
 Forcer la suppression d'une image docker:docker rmi -f <IDimage>
 
-Lancer l'image docker:docker run -p 8080:8080 mlfastapi
+## Lancer l'image docker:docker run -p 8080:8080 mlfastapi
+docker run -p 8080:8080 mlfastapi
 
 Comment faire lorsque l'on modifie le code de l'api?
 
@@ -53,3 +54,8 @@ On relance la construction du conteneur : docker compose up --build
 Lister tous les conteneurs créés à partir d’une image donnée
 
 docker ps -a --filter ancestor=<nom_image>
+
+### stoper et supprimer des conteneurs
+
+docker stop <ID_DU_CONTENEUR>
+docker rm <ID_DU_CONTENEUR>

@@ -28,10 +28,6 @@ class InputData(BaseModel):
 def root():
     return {"message":"Prévision consommation process"}
 
-@app.get("/concat/")
-async def concat_chaines(ch1: str, ch2: str):
-    return {"resultat": ch1 + ch2}
-
 
 @app.post("/predict")
 def predict(input:InputData):

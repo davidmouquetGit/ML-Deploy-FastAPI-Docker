@@ -4,6 +4,12 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# Installe les dépendances système nécessaires
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    libgomp1
+
 # Copier le fichier requirements.txt
 
 COPY requirements.txt /app
