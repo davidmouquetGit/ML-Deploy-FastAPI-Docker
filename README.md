@@ -8,11 +8,13 @@ dans une image docker qui est ensuite poussée sur le cloud (dans une EC2 AWS).
 L'apprentissage du modèle n'est pas détaillée ici. Il simule la consommation énergétique d'un procédé de fabrication d'un produit, en fonction des facteurs suivants:
 
 
-- *type : classe de produit (variable catégorielle)
-- *var_quality : variable décrivant la qualité du produit 
-- *var_process : variable liée au procédé
-- *var_dim1 : variable dimensionelle 1 du produit
-- *var_dim2 : variable dimensionelle 2 du produit
+- *type* : classe de produit (variable catégorielle)
+- *var_quality*: variable décrivant la qualité du produit 
+- *var_process* : variable liée au procédé
+- *var_dim1* : variable dimensionelle 1 du produit
+- *var_dim2* : variable dimensionelle 2 du produit
+
+Le modèle, un pipeline sklearn (columns transformer + lightgbm), est enregistré dans le dossier "data"
 
 ## Prérequis
 
@@ -22,13 +24,15 @@ L'apprentissage du modèle n'est pas détaillée ici. Il simule la consommation 
 - Créer un environnement virtuel python (comme pour tout projet applicatif python)
 - Installation des packages python dans l'environnement virtuel: fastapi (pour créer le code python de l'API), uvicorn (serveur  web pour python), ainsi que les autres packages nécessaire pour faire tourner l'API.
 
-## Créer le fichier python ou sera stocké le code de l'API
+## Créer le fichier python où sera stocké le code de l'API
 
 Ici le code python de l'API est contenu dans le fichier [main.py](main.py)
+Il contient le code pour lire le modèle et les méthodes get/post du protocole HTTP.
+Ici la prévision du modèle est faite par le décorateur @post("/predict")
 
+## Tester en local l'API
 
-
-- Lancer l API avec uvicorn: uvicorn main:app --reload
+- Lancer l'API avec uvicorn dans un terminal: uvicorn main:app --reload
 - Créer les requirements: pip freeze > requirements.txt
 
 
