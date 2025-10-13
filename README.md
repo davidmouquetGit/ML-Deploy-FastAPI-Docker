@@ -17,18 +17,16 @@ L'apprentissage du modèle n'est pas détaillée ici. Il simule la consommation 
 ## Prérequis
 
 - Installer [docker](https://www.docker.com/) sur sa machine en local
-- Vérifier que docker est installé: docker --version
-- Lister les conteneurs en cours d’exécution: docker ps
+  docker va permettre de créer une image de l'application (fichiers, données, dépendances, etc.) de créer des conteneurs de celle-ci qui sont facilement déployable
+  Vérifier que docker est installé: docker --version
+- Créer un environnement virtuel python (comme pour tout projet applicatif python)
+- Installation des packages python dans l'environnement virtuel: fastapi (pour créer le code python de l'API), uvicorn (serveur  web pour python), ainsi que les autres packages nécessaire pour faire tourner l'API.
 
-## Créer un environnement virtuel et l'activer
+## Créer le fichier python ou sera stocké le code de l'API
 
-source /home/davidmouquet/Bureau/ML-Deploy-FastAPI-Docker/env/bin/activate && deactivate
+Ici le code python de l'API est contenu dans le fichier [main.py](main.py)
 
-## Installation des librairies python
 
-- pip install fastapi uvicorn
-
-## Créer le fichier python ou sera stocké le code de l'API (main.py par ex)
 
 - Lancer l API avec uvicorn: uvicorn main:app --reload
 - Créer les requirements: pip freeze > requirements.txt
