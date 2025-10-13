@@ -35,18 +35,20 @@ Ici la prévision du modèle est faite par le décorateur @post("/predict")
 - Lancer l'API avec uvicorn dans un terminal: uvicorn main:app --reload  
 <img src="images/test_api_local.png" alt="Test API" style="float: left; margin-right: 10px;">
 
-- Puis tester avec request (dans un jupyter notebook par exemple)
+- Puis tester avec requests (dans un jupyter notebook par exemple)
 
 <img src="images/test_api_local_2.png" alt="Test API" style="float: left; margin-right: 10px;">
 
 - Créer les requirements: pip freeze > requirements.txt
 
 
-## Création du Dockerfile
+## Construction de l'image de l'application avec docker
 
-- aller sur le site de hubdocker pour trouver l'image de python:https://hub.docker.com/_/python
+- Création du fichier *dockerfile* qui va contenir toutes les instructions pour créer une image de l'application
+  aller sur le site de hubdocker pour trouver l'image de [python](https://hub.docker.com/_/python)
 - créer un fichier .dockerignore si on veut ignorer certains fichiers dans l'image
-- Construire l'image docker: docker build -t mlfastapi . (utiliser des minuscules pour l'image docker)
+- Construire l'image docker. la synthaxe globale est docker build -t <nomimage> . (utiliser des minuscules pour l'image docker)
+  Dans notre  cas nous appelond limage *apiml*: docker build -t apiml .
 
 ## Principales commandes docker
 - Lister les images docker existantes: docker image
