@@ -32,7 +32,7 @@ Ici la prévision du modèle est faite par le décorateur @post("/predict")
 
 ## Tester en local l'API
 
-- Lancer l'API avec uvicorn dans un terminal: uvicorn main:app --reload
+- Lancer l'API avec uvicorn dans un terminal: uvicorn main:app --reload  
 ![local1](images/test_api_local.png)
 
 - Puis tester avec request (dans un jupyter notebook par exemple)
