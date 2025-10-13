@@ -1,9 +1,22 @@
 # ML-Deploy-FastAPI-Docker
+
+## Introduction
+
 Déploiement d'un modèle de machine learning avec FastAIPI, Docker et AWS
+Dans ce démonstrateur, je déploie un modèle de machine learning sous forme d'une API encapsulée
+dans une image docker qui est ensuite poussée sur le cloud (dans une EC2 AWS).
+L'apprentissage du modèle n'est pas détaillée ici. Il simule la consommation énergétique d'un procédé de fabrication d'un produit, en fonction des facteurs suivants:
 
 
-## installation de Docker
+- *type : classe de produit (variable catégorielle)
+- *var_quality : variable décrivant la qualité du produit 
+- *var_process : variable liée au procédé
+- *var_dim1 : variable dimensionelle 1 du produit
+- *var_dim2 : variable dimensionelle 2 du produit
 
+## Prérequis
+
+- Installer [docker](https://www.docker.com/) sur sa machine en local
 - Vérifier que docker est installé: docker --version
 - Lister les conteneurs en cours d’exécution: docker ps
 
@@ -35,7 +48,7 @@ source /home/davidmouquet/Bureau/ML-Deploy-FastAPI-Docker/env/bin/activate && de
 - stoper et supprimer des conteneurs:
   - docker stop <ID_DU_CONTENEUR>
   - docker rm <ID_DU_CONTENEUR>
-  
+
 ## Comment faire lorsque l'on modifie le code de l'api?
 - création du fichier docker-compose.yaml
 
@@ -43,3 +56,14 @@ source /home/davidmouquet/Bureau/ML-Deploy-FastAPI-Docker/env/bin/activate && de
       - ./app
 
 - On relance la construction du conteneur : docker compose up --build
+
+
+## Pousser l'image vers docker hub
+
+- Créer un repository sur docker hub
+- tager l'image: docker tag <nom image locale> <nom repository docker hub>
+- pousser l'image vers le repository distant: docker push <nom repository docker hub>
+
+## Déployer un conteneur sur un service web
+
+http://13.51.36.207:80

@@ -12,9 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Copier le fichier requirements.txt
 
-COPY requirements.txt /app
+COPY requirementsapi.txt /app
 
-RUN pip install -r requirements.txt
+RUN pip install -r requirementsapi.txt
 
 COPY . /app
 
