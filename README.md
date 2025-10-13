@@ -18,7 +18,7 @@ Le modèle, un pipeline sklearn (columns transformer + lightgbm), est enregistr�
 
 ## Prérequis
 
-- Installer [docker](https://www.docker.com/) sur sa machine en local
+- Installer [docker](https://www.docker.com/) sur sa machine en local.
   docker va permettre de créer une image de l'application (fichiers, données, dépendances, etc.) de créer des conteneurs de celle-ci qui sont facilement déployable
   Vérifier que docker est installé: docker --version
 - Créer un environnement virtuel python (comme pour tout projet applicatif python)
