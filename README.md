@@ -4,8 +4,8 @@
 
 Déploiement d'un modèle de machine learning avec FastAPI, Docker et AWS
 Dans ce démonstrateur, je déploie un modèle de machine learning sous forme d'une API encapsulée
-dans une image docker qui est ensuite poussée sur le cloud (dans une EC2 AWS).
-L'apprentissage du modèle n'est pas détaillée ici. Il simule la consommation énergétique d'un procédé de fabrication d'un produit, en fonction des facteurs suivants:
+dans une image Docker ensuite poussée sur le cloud (dans une EC2 AWS).
+L'apprentissage du modèle n'est pas détaillé ici. Il simule la consommation énergétique d'un procédé de fabrication d'un produit, en fonction des facteurs suivants:
 
 
 - *type* : classe de produit (variable catégorielle)
@@ -23,12 +23,12 @@ La démarche globale de déploiement est illustrée sur la figure ci-dessous:
 ## Prérequis
 
 - Installer [docker](https://www.docker.com/) sur sa machine en local.
-  docker va permettre de créer une image de l'application (fichiers, données, dépendances, etc.) de créer des conteneurs de celle-ci qui sont facilement déployable
-  Vérifier que docker est installé: docker --version
+  Docker va permettre de créer une image de l'application (fichiers, données, dépendances, etc.), puis de créer des conteneurs de celle-ci qui sont facilement déployables
+- Vérifier que docker est installé: docker --version
 - Créer un environnement virtuel python (comme pour tout projet applicatif python)
-- Installation des packages python dans l'environnement virtuel: fastapi (pour créer le code python de l'API), uvicorn (serveur  web pour python), ainsi que les autres packages nécessaire pour faire tourner l'API.
+- Installation des packages python dans l'environnement virtuel: fastapi (pour créer le code python de l'API), uvicorn (serveur  web pour python), ainsi que les autres packages nécessaires pour faire tourner l'API.
 - Créer les requirements: pip freeze > requirementsapi.txt
-- Avoir un compte AWS (possibilité de créer un compte gratuit free-tier)
+- Avoir un compte AWS (possibilité de créer un compte gratuit *Free Tier*)
 
   
 ## Créer le fichier python où sera stocké le code de l'API
@@ -58,11 +58,11 @@ Ici la prévision du modèle est faite par le décorateur @post("/predict")
 - Puis tester localement comme précédemment
 
 ## Principales commandes docker
-- Lister les images docker existantes: docker image
+- Lister les images docker existantes: docker images
 - Forcer la suppression d'une image docker:docker rmi -f <IDimage>
 - Lancer l'image docker:docker run -p 8080:8080 <imagename>
 - Lister tous les conteneurs créés à partir d’une image donnée: docker ps -a --filter ancestor=imagename
-- stoper et supprimer des conteneurs:
+- stopper et supprimer des conteneurs:
   - docker stop <ID_DU_CONTENEUR>
   - docker rm <ID_DU_CONTENEUR>
 
@@ -71,7 +71,7 @@ Ici la prévision du modèle est faite par le décorateur @post("/predict")
 - Créer un repository sur docker hub (ici nous l'appelons *consumption-forecast*)
  <img src="images/repo_docker_hub.png" alt="Test API" style="float: left; margin-right: 10px;">
  
-- tager l'image: docker tag <nom image locale> <username/nom repository docker hub>
+- taguer l'image: docker tag <nom image locale> <username/nom repository docker hub>
   *docker tag apiml mouquetdavid/consumption-forecast*
  <img src="images/taguer_image_docker.png" alt="Test API" style="float: left; margin-right: 10px;">
  
@@ -86,7 +86,7 @@ Dans notre cas, nous déployons l'API sur une instance EC2 d'AWS
 - Se connecter à AWS
 <img src="images/aws_main.png" alt="Test API" style="float: left; margin-right: 10px;"> 
 
-- Aller sur EC2 et créer une instance si il n'y en a pas et cliquer sur *connecter* pour se connecter à la console de l'instance EC2
+- Aller sur EC2 et créer une instance s'il n'y en a pas et cliquer sur *connecter* pour se connecter à la console de l'instance EC2
 <img src="images/aws_ec2.png" alt="Test API" style="float: left; margin-right: 10px;"> 
 
 <img src="images/aws_ec2_console.png" alt="Test API" style="float: left; margin-right: 10px;"> 
@@ -101,7 +101,7 @@ Dans notre cas, nous déployons l'API sur une instance EC2 d'AWS
 - Récupérer l'image sur le docker hub. La synthaxe globale est: *docker pull <username/nom repository docker hub>* 
 *docker pull mouquetdavid/consumption-forecast*
 
-- Lancer un container docker
+- Lancer un conteneur docker
 docker run -d -p 8080:8080 --name mon_conteneur image_docker
 
 | option | explication |
